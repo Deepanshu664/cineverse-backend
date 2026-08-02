@@ -4,8 +4,18 @@ require("dotenv").config();
 
 const app = express();
 
-app.use(cors());
+const cors = require("cors");
 
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://cine-verse-movie-app-lhat.vercel.app",
+      "https://cine-verse-movie-app-lhat-2z8efh8w3.vercel.app",
+    ],
+    methods: ["GET"],
+  })
+);
 const API_KEY = process.env.TMDB_API_KEY;
 const cache = new Map();
 const CACHE_TIME = 5 * 60 * 1000; // 5 minutes
